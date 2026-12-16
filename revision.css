@@ -305,12 +305,10 @@
 }
 #reviews .review-hint {margin:-14px auto 24px;text-align:center;color:#ddd;font:600 15px/1.45 Manrope,sans-serif;text-wrap:balance}
 #reviews h2 span {color:var(--pro-yellow);white-space:nowrap}
-.review-grid,.review-group,.review-stack {
+.review-grid {
   display:grid;gap:clamp(12px,1.4vw,20px);grid-template-columns:repeat(2,minmax(0,1fr));
 }
 .review-grid {max-width:1320px;margin:auto}
-.review-group {grid-column:1/-1;grid-template-columns:minmax(0, .81fr) minmax(0,1fr)}
-.review-stack {grid-template-columns:1fr}
 .review-open {
   display:flex;align-items:center;min-width:0;background:#fff;padding:clamp(7px,1vw,14px);
   border-radius:18px;cursor:zoom-in;
@@ -330,11 +328,9 @@ html:has(.review-modal[open]) {overflow:hidden}
 .review-body {overflow:auto;overscroll-behavior:contain;padding:0 12px 12px}
 .review-body img {display:block;width:100%;height:auto;max-width:none}
 .review-body.zoomed img {width:max(145%,var(--review-width))}
-.enrollment-meter strong [data-seats] {font:inherit;color:inherit}
 @media(max-width:900px) {
-  .review-grid,.review-group {grid-template-columns:minmax(0,1fr);max-width:720px}
+  .review-grid {grid-template-columns:minmax(0,1fr);max-width:720px}
   .review-open {border-radius:14px}
-  .review-group>.review-open {width:min(100%,560px);justify-self:center}
 }
 #join .price-period{text-align:center}
 #join .price-deadline {
@@ -358,3 +354,5 @@ html:has(.review-modal[open]) {overflow:hidden}
   #reviews h2 {font-size:clamp(22px,6vw,32px);margin-bottom:24px}
   #join .price-deadline {font-size:14px}
 }
+
+@media(max-width:440px){.section.results-section h2{font-size:clamp(22px,6.8vw,30px);text-wrap:balance}}
