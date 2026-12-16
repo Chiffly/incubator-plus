@@ -1,0 +1,75 @@
+@font-face{font-family:Manrope;src:url('assets/fonts/Manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Unbounded;src:url('assets/fonts/Unbounded.ttf') format('truetype');font-weight:200 900;font-display:swap}
+::selection{background:#ffc51b;color:#050505}
+:focus-visible{outline:3px solid #ffc51b;outline-offset:5px}
+html{scroll-padding-top:80px}body{font-family:Manrope,Arial,sans-serif}
+.master-label{margin:0 0 16px;font-size:14px;font-weight:800;letter-spacing:.04em}
+.recording-hero h1{font-size:clamp(45px,4.7vw,68px)}
+.recording-actions{display:grid;gap:22px}
+.seat-count{width:100%;font-size:12px;font-weight:700;text-align:center;color:inherit;font-variant-numeric:tabular-nums}
+.seat-count p{margin:0 0 10px}
+.seat-bar{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:3px;height:16px;width:100%}
+.seat-bar span{border-radius:2px;background:#b7b7b1}
+.seat-bar span.is-occupied{background:#ffc51b}
+.student-case{min-height:220px}
+.student-case .video-case-copy{height:100%}
+.month-title{padding-top:86px;padding-bottom:86px;background:var(--pro-yellow);color:#050505}
+.month-title h2{max-width:1050px;margin:0;font-size:clamp(38px,5.7vw,76px);line-height:1.05}
+.results-section .result-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.result-card{min-width:0;padding:22px 18px}
+.result-card h3{font-size:17px;line-height:1.22}
+.result-card p{font-size:14px;line-height:1.5}
+.timeline-title{overflow-wrap:normal}
+.features-section .formula{margin-top:36px}
+.formula-lock{padding:24px;text-align:center}
+.formula-lock span{white-space:normal}
+.formats .workshop-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.formats .workshop-card{display:block;min-height:330px;padding:28px 22px}
+.formats .workshop-card>div:first-child{display:block}
+.formats .workshop-card-number{display:block;margin-bottom:30px;font-size:64px}
+.formats .workshop-card h3{margin-bottom:18px;line-height:1.14}
+.formats .workshop-card p{font-size:14px}
+.agents-section{background:#050505;color:#f3f3ef;padding-top:110px;padding-bottom:110px;text-align:center}
+.agents-section h2{margin:0;font-size:clamp(30px,4.8vw,65px);line-height:1.22}
+.agents-section h2 span{color:var(--pro-yellow)}
+.bonus-visual img{width:100%;height:100%;object-fit:contain}
+.bonus-row .bonus-visual{overflow:hidden;background:#101010}
+.club-visual{display:grid;place-items:center;background:var(--pro-yellow)!important;color:#050505;text-align:center}
+.club-visual strong{font-family:Unbounded,sans-serif;font-size:27px;line-height:1.2}
+.bonus-value{margin:20px 0 0;font-weight:800;color:var(--pro-yellow)!important}
+.codex-section{min-height:100svh;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;background:var(--pro-paper);color:#050505}
+.codex-limit{font-family:Unbounded,sans-serif;font-size:16px;line-height:1.4;font-weight:800;max-width:440px;margin-bottom:34px}
+.codex-section h2{font-size:clamp(42px,5.8vw,78px);line-height:1.05;margin:0}
+.codex-section h2 span{background:var(--pro-yellow);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.codex-art{display:flex;align-items:center;gap:12px;min-width:0}
+.codex-mascot{width:76%;height:auto}.gpt-logo{width:22%;height:auto}
+.offer-prices del,.pro-price del{display:block;margin-bottom:8px;color:#555;font-size:18px}
+.pro-price{margin:25px 0 0;padding-top:24px;border-top:1px solid #bdbdb6;text-align:center}
+.pro-price h3{font-family:Unbounded,sans-serif;font-size:13px;line-height:1.5;letter-spacing:0;margin-bottom:16px}
+.pro-price .offer-price{margin-bottom:15px}
+.offer .seat-count{margin-top:24px}.offer .seat-bar{height:14px}
+.final-section{background:#050505;color:#f3f3ef;text-align:center;padding-top:110px;padding-bottom:100px}
+.final-section h2{font-size:clamp(45px,7vw,92px);line-height:1.05;margin-bottom:40px}
+.final-section h2 span{color:var(--pro-yellow)}
+.final-section>.button{background:var(--pro-yellow);color:#050505;min-width:280px}
+.final-section .seat-count{max-width:440px;margin:28px auto 0}
+@media(max-width:1100px){.results-section .result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.formats .workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recording-panel{column-gap:30px}.codex-section{gap:24px}}
+@media(max-width:1000px){.recording-panel{grid-template-columns:1fr}.recording-badge{grid-row:auto}.recording-actions{grid-row:auto}.recording-hero h1{font-size:68px}.recording-intro{margin-top:0}.codex-section{min-height:0;padding-top:80px;padding-bottom:80px}.codex-section h2{font-size:45px}}
+@media(max-width:700px){.recording-hero h1{font-size:clamp(29px,8.5vw,45px)}.master-label{font-size:12px;margin-bottom:14px}.recording-badge{min-height:0;margin:0;padding:18px}.recording-badge strong{font-size:22px}.recording-badge br{display:none}.recording-actions{gap:18px}.seat-bar{gap:2px;height:13px}.month-title{padding-top:54px;padding-bottom:54px}.month-title h2{font-size:clamp(30px,8vw,42px)}.results-section .result-grid{grid-template-columns:1fr}.result-card{padding:26px;min-height:0}.result-card h3{font-size:20px}.result-card p{font-size:15px}.timeline-row{grid-template-columns:1fr}.timeline-title{font-size:21px}.timeline-row ul{grid-column:1}.formats .workshop-grid{grid-template-columns:1fr}.formats .workshop-card{min-height:0;padding:28px}.formats .workshop-card-number{margin-bottom:24px}.agents-section{padding-top:65px;padding-bottom:65px}.agents-section h2{font-size:clamp(20px,5.8vw,35px);line-height:1.35}.codex-section{grid-template-columns:1fr;padding-top:60px;padding-bottom:60px;gap:28px}.codex-limit{font-size:13px;margin-bottom:28px}.codex-section h2{font-size:clamp(38px,10vw,54px)}.codex-art{max-width:370px;justify-self:center;gap:16px}.codex-mascot{width:68%}.gpt-logo{width:22%}.bonus-row h3{font-size:23px}.final-section{padding-top:70px;padding-bottom:70px}.final-section h2{font-size:clamp(40px,10vw,62px)}.final-section>.button{min-width:0;width:100%}.formula-lock{padding:18px}.formula-lock span{font-size:14px}.offer-copy .offer-price{font-size:33px}.pro-price h3{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.features-section .feature-list{grid-template-columns:1fr}.feature{min-width:0}.feature p{min-width:0}.formula{min-height:130px}.timeline-thumb img{object-fit:cover}}
+.recording-actions{justify-self:stretch;justify-items:stretch;width:100%}
+.recording-actions .button{display:flex;width:100%;min-width:0}
+.feature .lock{color:#ffc51b}
+@media(max-width:700px){.recording-badge br{display:block}}
+.audience-section .workshop-card{display:block;min-height:390px;padding:32px 28px}
+.audience-section .workshop-card>div:first-child{display:flex;flex-direction:column;gap:0}
+.audience-emoji{display:block;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:72px;line-height:1.2;margin-bottom:32px}
+.audience-section .workshop-card h3{min-height:84px;margin:0 0 20px;font-size:22px;line-height:1.2}
+.audience-section .workshop-card p{font-size:15px;line-height:1.55}
+@media(max-width:1000px){.audience-section .workshop-grid{grid-template-columns:1fr}.audience-section .workshop-card{min-height:0}.audience-section .workshop-card h3{min-height:0}.audience-emoji{font-size:64px;margin-bottom:26px}}
+/* Closed method panel: original Seedance composition, without text preview. */
+.features-section .formula{display:block;position:relative;overflow:hidden;max-width:940px;min-height:132px;margin:36px 0 32px;padding:20px;border:1px solid #343434;border-radius:0;background:#101010}
+.features-section .formula-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:none}
+.features-section .formula-lock span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:auto;padding:11px 20px;border-radius:0;background:#ffc51b;color:#090909;font-size:11px;font-weight:800;text-transform:uppercase}
+@media(max-width:700px){.features-section .formula{min-height:132px}.features-section .formula-lock{padding:18px}.features-section .formula-lock span{font-size:11px;line-height:1.5}}

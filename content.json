@@ -1,0 +1,9 @@
+{
+  "occupiedSeats": 7,
+  "capacity": 50,
+  "payments": {
+    "regular": "https://t.me/Neyrotvortsy_bot?start=plus",
+    "pro": "https://t.me/Neyrotvortsy_bot?start=plus"
+  },
+  "studentVideos": {}
+}

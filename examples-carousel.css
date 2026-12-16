@@ -1,0 +1,32 @@
+/* Scoped to the work examples; other video sections retain their layout. */
+#examples .examples-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:36px}
+#examples .examples-heading h2{margin:0;min-width:0}
+#examples .examples-arrows{display:flex;gap:10px;flex-shrink:0}
+#examples .examples-arrows button{display:grid;place-items:center;width:52px;height:52px;padding:13px;border:0;border-radius:50%;background:#ffcb1d;color:#050505;cursor:pointer;transition:background .18s ease,opacity .18s ease}
+#examples .examples-arrows button:hover:not(:disabled){background:#f4f3ee}
+#examples .examples-arrows button:disabled{opacity:.28;cursor:default}
+#examples .examples-arrows svg{width:100%;height:100%}
+#examples .examples-prev svg{transform:rotate(180deg)}
+#examples .examples-auto .auto-play,#examples .examples-auto.is-stopped .auto-pause{display:none}
+#examples .examples-auto.is-stopped .auto-play{display:block}
+#examples .examples-track{overflow-anchor:none}
+#examples .examples-track.is-repositioning{scroll-snap-type:none;scroll-behavior:auto}
+#examples .examples-track{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 8px;max-width:100%;-webkit-overflow-scrolling:touch}
+#examples .examples-track::-webkit-scrollbar{display:none}
+#examples .examples-slide{position:relative;flex:0 0 calc((100% - 54px)/4);min-width:0;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:#171717;scroll-snap-align:start;scroll-snap-stop:always}
+#examples .examples-slide video{display:block;width:100%;height:100%;object-fit:contain;background:#171717}
+#examples .examples-media-controls{position:absolute;inset:auto 12px 12px;display:flex;justify-content:space-between;pointer-events:none}
+#examples .examples-media-controls button{display:grid;place-items:center;width:44px;height:44px;padding:12px;border:1px solid #ffffff40;border-radius:50%;background:#080808d9;color:#fff;cursor:pointer;pointer-events:auto;transition:background .18s ease}
+#examples .examples-media-controls button:hover{background:#333}
+#examples .examples-media-controls svg{width:20px;height:20px}
+#examples .pause-icon,#examples .sound-on{display:none}
+#examples .is-playing .play-icon,#examples .is-audible .sound-off{display:none}
+#examples .is-playing .pause-icon,#examples .is-audible .sound-on{display:block}
+#examples button:focus-visible,#examples .examples-track:focus-visible{outline:3px solid #ffcb1d;outline-offset:4px}
+#examples .examples-arrows button:focus-visible{outline-color:#f4f3ee}
+#examples .examples-error{position:absolute;inset:40% 12px auto;padding:12px;background:#111;color:#fff;font-size:14px;text-align:center}
+#examples .examples-error a{color:#ffcb1d;text-decoration:underline}
+@media(max-width:1100px){#examples .examples-slide{flex-basis:calc((100% - 36px)/3)}}
+@media(max-width:800px){#examples .examples-slide{flex-basis:calc((100% - 18px)/2)}#examples .examples-heading{align-items:flex-end}#examples .examples-heading h2{font-size:clamp(24px,4.3vw,38px)}}
+@media(max-width:540px){#examples .examples-heading{display:block;margin-bottom:22px}#examples .examples-arrows{justify-content:flex-end;margin-top:20px}#examples .examples-arrows button{width:44px;height:44px;padding:11px}#examples .examples-track{gap:12px}#examples .examples-slide{flex-basis:86%}#examples .examples-heading h2{font-size:clamp(24px,7vw,34px)}}
+@media(prefers-reduced-motion:reduce){#examples button{transition:none}#examples .examples-track{scroll-behavior:auto}}
