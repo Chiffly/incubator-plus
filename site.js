@@ -9,7 +9,7 @@ function paintSeats(bar){
 }
 const seatObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting&&target.dataset.pending==='true'){target.dataset.pending='false';paintSeats(target);}}),{threshold:.5});
 async function configure(){
- let config={occupiedSeats:7,capacity:50,payments:{}};
+ let config={occupiedSeats:3,capacity:50,payments:{}};
  try{const response=await fetch('content.json',{cache:'no-store'});if(response.ok)config={...config,...await response.json()};}catch{}
  const actual=Math.max(0,Math.min(50,Number(config.occupiedSeats)||0));
  document.querySelectorAll('[data-seats]').forEach(el=>el.textContent=String(actual));
@@ -36,14 +36,25 @@ reviews.addEventListener('click', event => {
   const link = event.target.closest('.review-open');
   if (!link || !reviewDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
-  const review = link.closest('.review');
-  reviewDialog.querySelector('h3').textContent = review.querySelector('h3').textContent;
-  reviewDialog.querySelector('.review-text').replaceChildren(review.querySelector('template').content.cloneNode(true));
-  reviewDialog.querySelector('.review-original').href = link.href;
+  const img = link.querySelector('img').cloneNode();
+  img.loading = 'eager';
+  reviewViewer.replaceChildren(img);
+  reviewDialog.style.setProperty('--review-width', img.width + 'px');
+  setReviewZoom(window.innerWidth < img.width);
   reviewDialog.showModal();
-  reviewDialog.querySelector('.review-body').scrollTop = 0;
+  reviewViewer.scrollTo(0, 0);
 });
-reviewDialog.querySelector('button').addEventListener('click', () => reviewDialog.close());
+const reviewViewer = reviewDialog.querySelector('.review-body');
+const zoomButton = reviewDialog.querySelector('.review-zoom');
+function setReviewZoom(zoomed) {
+  reviewViewer.classList.toggle('zoomed', zoomed);
+  zoomButton.textContent = zoomed ? 'Уместить целиком' : 'Увеличить';
+}
+zoomButton.addEventListener('click', () => {
+  setReviewZoom(!reviewViewer.classList.contains('zoomed'));
+  reviewViewer.scrollTo(0, 0);
+});
+reviewDialog.querySelector('.review-close').addEventListener('click', () => reviewDialog.close());
 reviewDialog.addEventListener('click', event => {
   if (event.target === reviewDialog) reviewDialog.close();
 });
