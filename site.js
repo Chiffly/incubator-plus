@@ -29,3 +29,41 @@ const videos=document.querySelectorAll('video[autoplay]');
 const videoObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting&&!motion.matches)target.play().catch(()=>{});else target.pause();}),{threshold:.1});
 videos.forEach(video=>videoObserver.observe(video));
 motion.addEventListener('change',()=>{videos.forEach(video=>{if(motion.matches)video.pause();});document.querySelectorAll('.seat-bar').forEach(paintSeats);});
+
+const reviews = document.querySelector('#reviews');
+const reviewDialog = reviews.querySelector('dialog');
+reviews.addEventListener('click', event => {
+  const link = event.target.closest('.review-open');
+  if (!link || !reviewDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const review = link.closest('.review');
+  reviewDialog.querySelector('h3').textContent = review.querySelector('h3').textContent;
+  reviewDialog.querySelector('.review-text').replaceChildren(review.querySelector('template').content.cloneNode(true));
+  reviewDialog.querySelector('.review-original').href = link.href;
+  reviewDialog.showModal();
+  reviewDialog.querySelector('.review-body').scrollTop = 0;
+});
+reviewDialog.querySelector('button').addEventListener('click', () => reviewDialog.close());
+reviewDialog.addEventListener('click', event => {
+  if (event.target === reviewDialog) reviewDialog.close();
+});
+
+const pricing = document.querySelector('.price-period');
+const priceChangeAt = Date.parse(pricing.querySelector('time').dateTime) + 1000;
+let priceTimer;
+function updatePrices() {
+  clearTimeout(priceTimer);
+  const remaining = priceChangeAt - Date.now();
+  if (remaining > 0) {
+    priceTimer = setTimeout(updatePrices, Math.min(remaining, 60000));
+    return;
+  }
+  pricing.querySelectorAll('del').forEach(later => {
+    later.nextElementSibling.textContent = later.textContent;
+    later.remove();
+  });
+  pricing.querySelector('.price-deadline')?.remove();
+}
+updatePrices();
+window.addEventListener('pageshow', updatePrices);
+document.addEventListener('visibilitychange', updatePrices);
