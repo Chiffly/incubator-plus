@@ -336,7 +336,6 @@ html:has(.review-modal[open]) {overflow:hidden}
 #join .price-deadline {
   margin:0 0 6px;color:#30302c;font:700 14px/1.35 Manrope,sans-serif;
 }
-#join .price-deadline time {box-shadow:inset 0 -.32em var(--pro-yellow)}
 #join .price-period .offer-prices {margin:0 0 6px}
 #join .offer-prices > div {
   display:flex;flex-direction:row-reverse;justify-content:center;align-items:center;
